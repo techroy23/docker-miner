@@ -6,6 +6,8 @@ A minimal Docker setup that automatically fetches, updates, and runs the latest 
 ## Build
 - UrNetwork_nightly v2026.12.27-1136121590
 
+If a nightly update fails, the container keeps the installed provider. To retry image publication for the same version, run **Generate_Docker_Image** manually in GitHub Actions.
+
 ## Links
 | DockerHub | GitHub | Invite |
 |----------|----------|----------|
