@@ -4,7 +4,7 @@ A minimal Docker setup that automatically fetches, updates, and runs the latest 
 > **Payout wallet — highly advised:** set your earning wallet in the **UrNetwork mobile app or website** before expecting rewards. This container does not configure wallet consent; a registered provider without a wallet is not paid.
 
 ## Build
-- UrNetwork_nightly v2026.12.27-1136121590
+- UrNetwork_nightly v2026.12.28-1136907510
 
 If a nightly update fails, the container keeps the installed provider. To retry image publication for the same version, run **Generate_Docker_Image** manually in GitHub Actions.
 
