@@ -1,0 +1,62 @@
+name: Provider release dry run
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test provider updates offline
+        run: sh tests/provider-release.sh
+
+  live:
+    # Never expose repository secrets to code from a fork.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release lookup with configured GIT_PAT
+        id: lookup
+        env:
+          RELEASE_TOKEN: ${{ secrets.GIT_PAT }}
+        run: |
+          set -euo pipefail
+          source scripts/provider_release.sh
+          tag=$(provider_tag -H "Authorization: Bearer ${RELEASE_TOKEN:?GIT_PAT secret is missing}")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "GIT_PAT release lookup succeeded: $tag"
+
+      - name: Verify fallback GITHUB_TOKEN lookup
+        env:
+          RELEASE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source scripts/provider_release.sh
+          tag=$(provider_tag -H "Authorization: Bearer ${RELEASE_TOKEN:?Actions token is missing}")
+          echo "GITHUB_TOKEN release lookup succeeded: $tag"
+
+      - name: Validate provider archive for both architectures
+        env:
+          PROVIDER_TAG: ${{ steps.lookup.outputs.tag }}
+        run: |
+          set -euo pipefail
+          source scripts/provider_release.sh
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          provider_archive "$PROVIDER_TAG" "$stage/archive"
+          for arch in amd64 arm64; do
+            provider_extract "$stage/archive" "$arch" "$stage/provider-$arch"
+          done
+          echo "Validated Linux amd64 and arm64 provider binaries for $PROVIDER_TAG"
