@@ -6,7 +6,7 @@ A minimal Docker setup that automatically fetches, updates, and runs the latest 
 ## Build
 - UrNetwork_nightly v2026.12.29-1137533580
 
-If a nightly update fails, the container keeps the installed provider. To retry image publication for the same version, run **Generate_Docker_Image** manually in GitHub Actions. Release detection uses the built-in Actions token; no custom `GH_PAT` is required. Registry login secrets are still required for publishing.
+If a nightly update fails, the container keeps the installed provider. To retry image publication for the same version, run **Generate_Docker_Image** manually in GitHub Actions. Release detection prefers the repository secret `GIT_PAT` and falls back to the built-in Actions token. Pull requests run non-publishing provider release checks. Registry login secrets are still required for publishing.
 
 ## Links
 | DockerHub | GitHub | Invite |

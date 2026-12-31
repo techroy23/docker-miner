@@ -36,12 +36,12 @@ jobs:
       - name: Detect Latest Nightly Version
         id: get_versions
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TOKEN: ${{ secrets.GIT_PAT || github.token }}
         run: |
           set -euo pipefail
 
           source scripts/provider_release.sh
-          nightly=$(provider_tag -H "Authorization: Bearer ${GITHUB_TOKEN:?GitHub Actions token is required}")
+          nightly=$(provider_tag -H "Authorization: Bearer ${RELEASE_TOKEN:?Release lookup token is required}")
           latest=${nightly#v}
 
           if [[ -f version.txt ]]; then
