@@ -4,7 +4,7 @@ A minimal Docker setup that automatically fetches, updates, and runs the latest 
 > **Payout wallet — highly advised:** set your earning wallet in the **UrNetwork mobile app or website** before expecting rewards. This container does not configure wallet consent; a registered provider without a wallet is not paid.
 
 ## Build
-- UrNetwork_nightly v2026.12.30-1138333630
+- UrNetwork_nightly v2026.12.31-1139544630
 
 If a nightly update fails, the container keeps the installed provider. To retry image publication for the same version, run **Generate_Docker_Image** manually in GitHub Actions. Release detection prefers the repository secret `GIT_PAT` and falls back to the built-in Actions token. Pull requests run non-publishing provider release checks. Registry login secrets are still required for publishing.
 
